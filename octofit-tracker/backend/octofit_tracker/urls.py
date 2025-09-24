@@ -30,12 +30,16 @@ router.register(r'workouts', WorkoutViewSet)
 
 @api_view(['GET'])
 def api_root(request):
+    import os
+    codespace_name = os.environ.get('CODESPACE_NAME', '')
+    base_url = f"https://{codespace_name}-8000.app.github.dev" if codespace_name else "http://localhost:8000"
+    api_prefix = f"{base_url}/api"
     return Response({
-        'users': '/users/',
-        'teams': '/teams/',
-        'activities': '/activities/',
-        'leaderboard': '/leaderboard/',
-        'workouts': '/workouts/',
+        'users': f'{api_prefix}/users/',
+        'teams': f'{api_prefix}/teams/',
+        'activities': f'{api_prefix}/activities/',
+        'leaderboard': f'{api_prefix}/leaderboard/',
+        'workouts': f'{api_prefix}/workouts/',
     })
 
 urlpatterns = [
